@@ -12,13 +12,13 @@
   "categories": ["entertainment", "lifestyle"],
   "icons": [
     {
-      "src": "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/docs/app/wb-icon-192-v2.png",
+      "src": "assets/wb-icon-192-v2.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/docs/app/wb-icon-512-v2.png",
+      "src": "assets/wb-icon-512-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
