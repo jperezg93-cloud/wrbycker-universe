@@ -1,25 +1,52 @@
 "use strict";
-const CACHE="wrbycker-universe-v4";
-const CORE=["./","./index.html","./assets/styles.css","./assets/app.js","./assets/wb-icon.svg","./manifest.webmanifest"];
-self.addEventListener("install",(event)=>{
-  event.waitUntil(caches.open(CACHE).then((cache)=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+const CACHE = "wrbycker-universe-v5";
+const asset = (name) => new URL(name, self.registration.scope).href;
+const HOME = asset("index.html");
+const FILES = new Set([
+  "index.html", "manifest.webmanifest", "assets/styles.css", "assets/app.js",
+  "assets/wb-icon.svg", "assets/wb-icon-192-v2.png", "assets/wb-icon-512-v2.png"
+].map(asset));
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll([...FILES].map(url => new Request(url, {cache: "reload"})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener("activate",(event)=>{
-  event.waitUntil(caches.keys().then((keys)=>Promise.all(keys.filter((key)=>key.startsWith("wrbycker-universe-")&&key!==CACHE).map((key)=>caches.delete(key)))).then(()=>self.clients.claim()));
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => /^wrbycker-universe-v\d+$/.test(name) && name !== CACHE)
+      .map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener("fetch",(event)=>{
-  const request=event.request;
-  if(request.method!=="GET") return;
-  if(request.mode==="navigate"){
-    event.respondWith(fetch(request).then((response)=>{
-      const copy=response.clone();
-      caches.open(CACHE).then((cache)=>cache.put("./index.html",copy)).catch(()=>{});
-      return response;
-    }).catch(()=>caches.match("./index.html")));
-    return;
-  }
-  event.respondWith(caches.match(request).then((cached)=>cached||fetch(request).then((response)=>{
-    if(response.ok){const copy=response.clone();caches.open(CACHE).then((cache)=>cache.put(request,copy)).catch(()=>{});}
-    return response;
-  })));
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  const navigation = request.mode === "navigate";
+  const route = url.origin + url.pathname;
+  if (navigation ? route !== asset("./") && route !== HOME : !FILES.has(url.href)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (!navigation) return (await cache.match(request)) || fetch(request);
+    try {
+      const fresh = await fetch(request);
+      if (fresh.ok && fresh.type === "basic" && !fresh.redirected) {
+        await cache.put(HOME, fresh.clone()).catch(() => {});
+        return fresh;
+      }
+      return (await cache.match(HOME)) || fresh;
+    } catch (error) {
+      const offline = await cache.match(HOME);
+      if (offline) return offline;
+      throw error;
+    }
+  })());
 });
