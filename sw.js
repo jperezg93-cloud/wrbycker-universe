@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "wrbycker-universe-v5";
+const CACHE = "wrbycker-universe-v6";
 const asset = (name) => new URL(name, self.registration.scope).href;
 const HOME = asset("index.html");
 const FILES = new Set([

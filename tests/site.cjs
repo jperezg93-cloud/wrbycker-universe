@@ -7,17 +7,26 @@ const html = fs.readFileSync("index.html", "utf8");
 const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 
 test("Puerta accesible, navegación completa y separación de datos", () => {
-  const door = "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/";
+  const door = "https://sites.google.com/view/wrbycker";
   for (const name of ["portal-link", "footer-home"]) {
     assert.ok(html.includes('class="' + name + '" href="' + door + '"'));
   }
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
-  for (const id of ["inicio", "creaciones", "plataformas", "filosofia"]) {
-    assert.ok(html.includes('data-nav="' + id + '"'));
+  const script = fs.readFileSync("assets/app.js","utf8");
+  for (const id of ["inicio","creaciones","plataformas","filosofia"]) assert.ok(script.includes(id+":"));
+  for (const key of ["menu","about","os","pixelboard","personajes","herramientas","guias"]) {
+    assert.ok(ids.includes("panel-"+key));
+    assert.ok(html.includes('data-open="'+key+'"'));
   }
-  assert.equal((html.match(/<h3>/g) || []).length, 6);
+  for (const title of ["Yori Takagi","Sarah","Sienna","Focus Rescue","Canon multiplataforma","Historias interactivas"])
+    assert.ok(html.includes("<summary>"+title+"</summary>"));
+  assert.ok(html.includes("Wrbycker---PixelBoard-Theme-Creador/"));
+  assert.ok(html.includes("https://www.seaart.ai/es/ai-tools/"));
+  assert.ok(html.includes("Grupo-de-trabajo-Wrbycker/app/"));
+  assert.doesNotMatch(html,/craveu/i);
+  assert.match(script,/serviceWorker.register/);
   assert.doesNotMatch(fs.readFileSync("assets/app.js", "utf8"), /localStorage|wrbycker\.control-center/);
   for (const [link] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) {
     assert.match(link, /rel="noopener noreferrer"/);
@@ -59,7 +68,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     self, URL, Request,
     caches: {
       open: async () => cache,
-      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v4", "otra"],
+      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v5", "otra"],
       delete: async key => deleted.push(key)
     },
     fetch: async () => {
@@ -72,7 +81,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     fn({waitUntil: p => { done = p; }});
     await done;
   }
-  assert.deepEqual(deleted, ["wrbycker-universe-v4"]);
+  assert.deepEqual(deleted, ["wrbycker-universe-v5"]);
   function request(url, mode = "navigate") {
     let answer;
     handlers.fetch({request: {url, mode, method: "GET"}, respondWith: p => { answer = p; }});
