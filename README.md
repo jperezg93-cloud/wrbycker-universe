@@ -12,7 +12,11 @@ Universe no lee ni modifica las colecciones de Control Center. Los sitios compar
 
 - Editar las secciones en `index.html`, el estilo en `assets/styles.css` y la navegación en `assets/app.js`. La aplicación no requiere compilación ni paquetes npm.
 - El manifest mantiene `id`, `scope` y `start_url` en `./`. Las imágenes PNG de 192 y 512 píxeles son idénticas a las aprobadas de Control Center. Se sirven dentro de Universe para permitir la instalación independiente de cada publicación.
-- Al cambiar los recursos estáticos, actualizar la versión en `sw.js`. La caché v6 solo atiende los archivos públicos enumerados y conserva la última portada válida ante fallos de red.
+- Al cambiar los recursos estáticos, actualizar la versión en `sw.js`. La caché v7 solo atiende los archivos públicos enumerados y conserva la última portada válida ante fallos de red.
 - Ejecutar `node --check assets/app.js`, `node --check sw.js` y `node --test tests/site.cjs` con Node 22. Verificar también los cinco nodos orbitales, las seis tarjetas, el regreso a la Puerta y el arranque sin conexión en HTTPS.
 
 GitHub Actions valida las solicitudes de integración. Al integrar en `main`, publica únicamente los archivos web validados. El punto de recuperación previo es `recuperacion/pre-consolidacion-20261212` en `9c195d8`. Ante una regresión, revertir el commit de integración mediante otra rama y repetir las pruebas antes de integrar.
+
+---
+
+![WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Construimos como desarrolladores, experimentamos como usuarios y perfeccionamos hasta encontrar el equilibrio entre intención, funcionalidad y satisfacción. Una filosofía. Múltiples formas de crear. Created by Jael · WrBycker](assets/firma-wrbycker.svg)
