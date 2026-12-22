@@ -1,3 +1,7 @@
+<p align="center"><img src="https://raw.githubusercontent.com/jperezg93-cloud/Wrbycker/main/assets/wrbycker-filosofia.svg" alt="wrbycker — Filosofía de creación" width="100%"></p>
+
+---
+
 # WrBycker Universe
 
 [Puerta Principal](https://sites.google.com/view/wrbycker) · [Universe](https://jperezg93-cloud.github.io/wrbycker-universe/) · [Arquitectura y recuperación](https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker/blob/main/docs/DEPLOY.md)
