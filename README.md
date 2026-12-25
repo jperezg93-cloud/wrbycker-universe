@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/portada-universe.png" alt="Universe. Herramientas gratuitas, guías y creación abierta" width="100%"></p>
+<p align="center"><img src="./assets/cover-universe.png" alt="Universe. Herramientas gratuitas, guías y creación abierta" width="100%"></p>
 
 # wrbycker Universe
 
@@ -39,4 +39,4 @@ wrbycker Universe is the creative space of wrbycker for people who already know 
 
 ---
 
-<p align="center"><img src="./assets/firma-wrbycker.png" alt="WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Una filosofía. Múltiples formas de crear. Created by Jael" width="70%"></p>
+<p align="center"><img src="./assets/wrbycker-filosofia-footer.png" alt="WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Una filosofía. Múltiples formas de crear. Created by Jael · WrBycker" width="100%"></p>
