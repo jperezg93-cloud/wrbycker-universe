@@ -7,7 +7,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 
 test("Puerta accesible, navegación completa y separación de datos", () => {
-  const door = "https://sites.google.com/view/wrbycker";
+  const door = "https://jperezg93-cloud.github.io/Wrbycker/";
   for (const name of ["portal-link", "footer-home"]) {
     assert.ok(html.includes('class="' + name + '" href="' + door + '"'));
   }
