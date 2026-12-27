@@ -1,0 +1,6 @@
+*.jks
+*.keystore
+my-upload-key.jks
+.env
+.env.*
+.aistudio/
