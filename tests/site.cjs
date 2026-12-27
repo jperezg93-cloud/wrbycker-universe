@@ -4,7 +4,16 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
+const css = fs.readFileSync("assets/styles.css", "utf8");
+const script = fs.readFileSync("assets/app.js", "utf8");
+const readme = fs.readFileSync("README.md", "utf8");
 const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+const allowed = new Set([
+  "https://jperezg93-cloud.github.io/Wrbycker/",
+  "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/",
+  "https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/",
+  "https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"
+]);
 
 test("Puerta accesible, navegación completa y separación de datos", () => {
   const door = "https://jperezg93-cloud.github.io/Wrbycker/";
@@ -14,23 +23,60 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
-  const script = fs.readFileSync("assets/app.js","utf8");
   for (const id of ["inicio","creaciones","plataformas","filosofia"]) assert.ok(script.includes(id+":"));
-  for (const key of ["menu","about","os","pixelboard","personajes","herramientas","guias"]) {
+  for (const key of ["menu","about","os","pixelboard","personajes","guias"]) {
     assert.ok(ids.includes("panel-"+key));
     assert.ok(html.includes('data-open="'+key+'"'));
   }
+  assert.equal(html.includes("panel-herramientas"), false);
+  assert.equal(html.includes('data-open="herramientas"'), false);
   for (const title of ["Yori Takagi","Sarah","Sienna","Focus Rescue","Canon multiplataforma","Historias interactivas"])
     assert.ok(html.includes("<summary>"+title+"</summary>"));
   assert.ok(html.includes("Wrbycker---PixelBoard-Theme-Creador/"));
-  assert.ok(html.includes("https://www.seaart.ai/es/ai-tools/"));
   assert.ok(html.includes("Grupo-de-trabajo-Wrbycker/app/"));
+  assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"));
+  assert.ok(html.includes("Disponible — v2.2"));
+  assert.ok(html.includes("wrbycker OS v2.2"));
+  assert.ok(html.includes("diseña, previsualiza y exporta temas de teclado desde el navegador"));
+  assert.ok(html.includes("assets/cover-universe.png"));
+  assert.ok(html.includes("assets/cover-os-v2.2.png"));
+  assert.ok(html.includes("assets/cover-pixelboard-studio.png"));
+  assert.ok(html.includes("assets/wrbycker-signature-card.png"));
+  assert.ok(html.includes("assets/wrbycker.jpg"));
+  assert.equal((html.match(/Created by Jael/g) || []).length, 1);
   assert.doesNotMatch(html,/craveu/i);
+  assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
+  const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");
+  assert.doesNotMatch(visible, /WrBycker|WRBYCKER|Wrbycker Universe/);
   assert.match(script,/serviceWorker.register/);
-  assert.doesNotMatch(fs.readFileSync("assets/app.js", "utf8"), /localStorage|wrbycker\.control-center/);
+  assert.doesNotMatch(script, /localStorage|wrbycker\.control-center/);
+  const hrefs = [...html.matchAll(/<a [^>]*href="(https:[^"]+)"/g)].map(m => m[1]);
+  assert.ok(hrefs.length >= 4);
+  for (const href of hrefs) assert.ok(allowed.has(href), href);
   for (const [link] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) {
     assert.match(link, /rel="noopener noreferrer"/);
   }
+});
+
+test("Paleta v2.0, marca en minúsculas e imágenes aprobadas", () => {
+  assert.match(html, /theme-color" content="#0B0E19"/);
+  assert.match(html, /color-scheme" content="dark"/);
+  assert.equal(manifest.name, "wrbycker Universe");
+  assert.equal(manifest.background_color, "#000000");
+  assert.equal(manifest.theme_color, "#0B0E19");
+  for (const color of ["#000000", "#0B0E19", "#7239FC", "#75EBCB", "#FDFDFD", "#9B75EF"]) {
+    assert.ok(css.includes(color), color);
+  }
+  assert.doesNotMatch(css, /#C87456|#147A5F|#E62E2D|#6B38F5|#F4F1FA|#F5F2FB/i);
+  assert.doesNotMatch(css, /text-transform\s*:\s*uppercase/);
+  for (const file of [
+    "assets/cover-universe.png",
+    "assets/cover-os-v2.2.png",
+    "assets/cover-pixelboard-studio.png",
+    "assets/wrbycker-signature-card.png",
+    "assets/wrbycker.jpg",
+    "assets/wb-icon.svg"
+  ]) assert.ok(fs.existsSync(file), file);
 });
 
 test("Instalación autónoma y tamaños de los iconos", () => {
@@ -68,7 +114,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     self, URL, Request,
     caches: {
       open: async () => cache,
-      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v5", "otra"],
+      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v7", "otra"],
       delete: async key => deleted.push(key)
     },
     fetch: async () => {
@@ -81,13 +127,13 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     fn({waitUntil: p => { done = p; }});
     await done;
   }
-  assert.deepEqual(deleted, ["wrbycker-universe-v5"]);
+  assert.deepEqual(deleted, ["wrbycker-universe-v7"]);
   function request(url, mode = "navigate") {
     let answer;
     handlers.fetch({request: {url, mode, method: "GET"}, respondWith: p => { answer = p; }});
     return answer;
   }
-  for (const file of [...manifest.icons.map(i => i.src), "manifest.webmanifest", "assets/app.js", "assets/styles.css"]) {
+  for (const file of [...manifest.icons.map(i => i.src), "manifest.webmanifest", "assets/app.js", "assets/styles.css", "assets/cover-universe.png", "assets/cover-os-v2.2.png", "assets/cover-pixelboard-studio.png", "assets/wrbycker-signature-card.png"]) {
     assert.ok((await request(scope + file, "no-cors")).length, file);
   }
   assert.equal((await request(scope)).toString(), html);

@@ -1,10 +1,12 @@
 "use strict";
-const CACHE = "wrbycker-universe-v7";
+const CACHE = "wrbycker-universe-v8";
 const asset = (name) => new URL(name, self.registration.scope).href;
 const HOME = asset("index.html");
 const FILES = new Set([
   "index.html", "manifest.webmanifest", "assets/styles.css", "assets/app.js",
-  "assets/wrbycker.jpg", "assets/wb-icon.svg", "assets/wb-icon-192-v2.png", "assets/wb-icon-512-v2.png"
+  "assets/wrbycker.jpg", "assets/wb-icon.svg", "assets/wb-icon-192-v2.png", "assets/wb-icon-512-v2.png",
+  "assets/cover-universe.png", "assets/wrbycker-signature-card.png",
+  "assets/cover-os-v2.2.png", "assets/cover-pixelboard-studio.png"
 ].map(asset));
 
 self.addEventListener("install", event => {

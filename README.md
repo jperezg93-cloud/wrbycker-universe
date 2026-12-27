@@ -6,13 +6,12 @@ Universe es la experiencia creativa de wrbycker: el espacio para explorar sus pr
 
 ## Productos públicos
 
-- **[wrbycker OS v2.2](https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2)**: launcher Android de wrbycker, con release público firmado.
+- **[wrbycker OS v2.2](https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2)**: pantalla de inicio Android minimalista y personalizable, con release público firmado v2.2 para Android 12+.
 - **[PixelBoard Studio](https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/)**: diseña, previsualiza y exporta temas de teclado desde el navegador.
 
 ## También en Universe
 
 - **Personajes**: fichas de personajes originales.
-- **Herramientas**: recursos curados para explorar más.
 - **Skills y guías**: rutas e historias interactivas para quien ya sabe y quiere ir más allá.
 
 ## Explorar
