@@ -18,7 +18,7 @@ Universe es la experiencia creativa de wrbycker: el espacio para explorar sus pr
 ## Explorar
 
 - [Universe](https://jperezg93-cloud.github.io/wrbycker-universe/)
-- [Puerta principal](https://sites.google.com/view/wrbycker)
+- [Puerta principal](https://jperezg93-cloud.github.io/Wrbycker/)
 
 ## Licencia
 
