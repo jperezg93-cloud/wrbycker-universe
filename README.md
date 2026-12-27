@@ -23,6 +23,4 @@ Universe es la experiencia creativa de wrbycker: el espacio para explorar sus pr
 
 Este repositorio se distribuye bajo la licencia MIT. Consulta [LICENSE](LICENSE).
 
-![wrbycker](assets/wrbycker-signature-card.png)
-
-Created by Jael
+![wrbycker · Created by Jael](assets/wrbycker-signature-card.png)
