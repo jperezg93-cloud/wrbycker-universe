@@ -495,7 +495,7 @@ footer.wb-sign {
 }
 .wb-sign > * { max-width: 680px; margin: 0 auto }
 .wb-sign .wb-row { display: flex; align-items: center; gap: min(4cqw, 20px); margin-bottom: 21px }
-.wb-row img { width: clamp(48px, 21cqw, 92px); height: auto; display: block }
+.wb-row img { width: clamp(48px, 21cqw, 92px); height: auto; display: block; mix-blend-mode: lighten }
 .wb-row span {
   border-left: 1px solid #454545;
   padding-left: min(4cqw, 20px);

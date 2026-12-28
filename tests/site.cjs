@@ -52,7 +52,8 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.match(css, /footer\.wb-sign\s*\{[^}]*background:\s*#090909/);
   assert.match(css, /\.sign-card\s*\{[^}]*background:\s*#090909/);
   assert.match(css, /\.sign-card img\s*\{[^}]*position:\s*absolute/);
-  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v10/);
+  assert.match(css, /\.wb-row img\s*\{[^}]*mix-blend-mode:\s*lighten/);
+  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v11/);
   assert.doesNotMatch(html,/craveu/i);
   assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
   const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");
@@ -123,7 +124,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     self, URL, Request,
     caches: {
       open: async () => cache,
-      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v9", "otra"],
+      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v10", "otra"],
       delete: async key => deleted.push(key)
     },
     fetch: async () => {
@@ -136,7 +137,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     fn({waitUntil: p => { done = p; }});
     await done;
   }
-  assert.deepEqual(deleted, ["wrbycker-universe-v9"]);
+  assert.deepEqual(deleted, ["wrbycker-universe-v10"]);
   function request(url, mode = "navigate") {
     let answer;
     handlers.fetch({request: {url, mode, method: "GET"}, respondWith: p => { answer = p; }});
