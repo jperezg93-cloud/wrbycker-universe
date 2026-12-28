@@ -481,15 +481,17 @@ details p { padding-bottom: 12px; font-size: 14px; color: var(--mut) }
 
 footer.wb-sign {
   container-type: inline-size;
-  background: #000;
+  background: #090909;
   color: #FDFDFD;
   margin: 28px 0 0;
   padding: 28px clamp(14px, 4vw, 32px) 0;
   text-align: left;
   font: 400 14px/1.55 system-ui, sans-serif;
   letter-spacing: normal;
+  border: 0;
   border-radius: 24px;
   overflow: hidden;
+  box-shadow: none;
 }
 .wb-sign > * { max-width: 680px; margin: 0 auto }
 .wb-sign .wb-row { display: flex; align-items: center; gap: min(4cqw, 20px); margin-bottom: 21px }
@@ -505,13 +507,30 @@ footer.wb-sign {
 .wb-sign hr { border: 0; border-top: 1px solid #303030; margin: 24px auto }
 
 .sign-card {
-  margin: 8px calc(-1 * clamp(14px, 4vw, 32px)) 0;
-  background: #000;
+  margin: 6px calc(-1 * clamp(14px, 4vw, 32px)) 0;
+  background: #090909;
+  border: 0;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 660 / 328;
 }
 .sign-card img {
-  width: 100%;
-  height: auto;
+  position: absolute;
+  width: calc(100% * 2400 / 660);
+  height: calc(100% * 800 / 328);
+  left: calc(-100% * 871 / 660);
+  top: calc(-100% * 240 / 328);
+  max-width: none;
   display: block;
+}
+@media (min-width: 700px) {
+  .sign-card { aspect-ratio: 920 / 328 }
+  .sign-card img {
+    width: calc(100% * 2400 / 920);
+    height: calc(100% * 800 / 328);
+    left: calc(-100% * 740 / 920);
+    top: calc(-100% * 240 / 328);
+  }
 }
 
 @media (min-width: 900px) {
