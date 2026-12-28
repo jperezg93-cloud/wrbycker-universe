@@ -15,6 +15,9 @@
   <script defer src="assets/app.js"></script>
 </head>
 <body>
+  <div class="scene" aria-hidden="true">
+    <img src="assets/cover-universe.png" alt="" width="1280" height="720">
+  </div>
   <div class="shell">
     <header class="topbar"><a class="portal-link" href="https://jperezg93-cloud.github.io/Wrbycker/" target="_blank" rel="noopener noreferrer"><img src="assets/wb-icon.svg" alt="La Puerta de wrbycker"></a>
       <div>
@@ -25,10 +28,6 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
       </button>
     </header>
-
-    <figure class="cover-visual">
-      <img src="assets/cover-universe.png" alt="Portada de wrbycker Universe" width="1280" height="720">
-    </figure>
 
     <main class="orbit-stage" aria-label="Mapa orbital de wrbycker Universe">
       <svg class="orbit-svg" viewBox="0 0 400 424" aria-hidden="true">
@@ -100,7 +99,7 @@
             <span><strong>wrbycker OS v2.2</strong><small>Disponible — v2.2 · Android 12+</small></span><span>→</span>
           </button>
           <button type="button" class="menu-card" data-open="pixelboard">
-            <span><strong>PixelBoard Studio</strong><small>Diseña, previsualiza y exporta temas de teclado</small></span><span>→</span>
+            <span><strong>PixelBoard Studio</strong><small>65 presets · diseña y exporta desde el navegador</small></span><span>→</span>
           </button>
           <button type="button" class="menu-card" data-open="personajes">
             <span><strong>Personajes</strong><small>Crea una ficha y llévala a tu historia</small></span><span>→</span>
@@ -137,7 +136,7 @@
 
       <section class="panel" id="panel-pixelboard" hidden>
         <img class="panel-cover" src="assets/cover-pixelboard-studio.png" alt="Portada de PixelBoard Studio" width="1280" height="720">
-        <p class="sheet-lead">PixelBoard Studio es un creador y editor visual de temas de teclado: diseña, previsualiza y exporta temas de teclado desde el navegador.</p>
+        <p class="sheet-lead">PixelBoard Studio es un creador de temas de teclado con 65 presets (50 + 15 Premium). Diseña, previsualiza y exporta temas de teclado desde el navegador.</p>
         <a class="btn-primary" href="https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/" target="_blank" rel="noopener noreferrer">Abrir PixelBoard Studio</a>
         <div class="seg-row">
           <button type="button" class="seg-btn" aria-selected="true" data-kb-theme="noche">Noche</button>
@@ -227,13 +226,11 @@
         <p class="wb-major">Creamos desde ambos lados de la experiencia.</p>
         <p>Construimos como desarrolladores, experimentamos como usuarios y perfeccionamos hasta encontrar el equilibrio entre intención, funcionalidad y satisfacción.</p>
         <hr>
-        <p class="wb-major">wrbycker</p>
         <p>Una filosofía. Múltiples formas de crear.</p>
-      </footer>
         <figure class="sign-card">
-          <img src="assets/wrbycker-signature-card.png" alt="Tarjeta de firma de wrbycker" width="2400" height="800">
+          <img src="assets/wrbycker-signature-card.png" alt="wrbycker · Created by Jael" width="2400" height="800">
         </figure>
-        <p class="sign-credit">Created by Jael</p>
+      </footer>
       </section>
     </div>
   </dialog>

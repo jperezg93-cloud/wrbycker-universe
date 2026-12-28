@@ -37,13 +37,18 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"));
   assert.ok(html.includes("Disponible — v2.2"));
   assert.ok(html.includes("wrbycker OS v2.2"));
-  assert.ok(html.includes("diseña, previsualiza y exporta temas de teclado desde el navegador"));
+  assert.ok(html.includes("Diseña, previsualiza y exporta temas de teclado desde el navegador"));
+  assert.ok(html.includes("65 presets"));
+  assert.ok(html.includes("50 + 15 Premium"));
   assert.ok(html.includes("assets/cover-universe.png"));
   assert.ok(html.includes("assets/cover-os-v2.2.png"));
   assert.ok(html.includes("assets/cover-pixelboard-studio.png"));
   assert.ok(html.includes("assets/wrbycker-signature-card.png"));
   assert.ok(html.includes("assets/wrbycker.jpg"));
   assert.equal((html.match(/Created by Jael/g) || []).length, 1);
+  assert.ok(html.includes('alt="wrbycker · Created by Jael"'));
+  assert.equal(html.includes("sign-credit"), false);
+  assert.equal(html.includes("cover-visual"), false);
   assert.doesNotMatch(html,/craveu/i);
   assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
   const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");
@@ -114,7 +119,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     self, URL, Request,
     caches: {
       open: async () => cache,
-      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v7", "otra"],
+      keys: async () => ["wrbycker-control-v16", "wrbycker-universe-v8", "otra"],
       delete: async key => deleted.push(key)
     },
     fetch: async () => {
@@ -127,7 +132,7 @@ test("La caché abre Universe sin red y respeta los demás sitios", async () => 
     fn({waitUntil: p => { done = p; }});
     await done;
   }
-  assert.deepEqual(deleted, ["wrbycker-universe-v7"]);
+  assert.deepEqual(deleted, ["wrbycker-universe-v8"]);
   function request(url, mode = "navigate") {
     let answer;
     handlers.fetch({request: {url, mode, method: "GET"}, respondWith: p => { answer = p; }});
