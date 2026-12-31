@@ -5,7 +5,7 @@
   const panels = document.querySelectorAll(".panel");
   const titles = {
     menu: "Explorar Universe",
-    os: "wrbycker OS v2.2",
+    os: "wrbycker OS v2.3",
     pixelboard: "PixelBoard Studio",
     personajes: "Personajes (Neutral)",
     guias: "Guías y ayuda",
