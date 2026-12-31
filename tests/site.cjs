@@ -12,7 +12,7 @@ const allowed = new Set([
   "https://jperezg93-cloud.github.io/Wrbycker/",
   "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/",
   "https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/",
-  "https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"
+  "https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.3"
 ]);
 
 test("Puerta accesible, navegación completa y separación de datos", () => {
@@ -34,9 +34,9 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
     assert.ok(html.includes("<summary>"+title+"</summary>"));
   assert.ok(html.includes("Wrbycker---PixelBoard-Theme-Creador/"));
   assert.ok(html.includes("Grupo-de-trabajo-Wrbycker/app/"));
-  assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"));
-  assert.ok(html.includes("Disponible — v2.2"));
-  assert.ok(html.includes("wrbycker OS v2.2"));
+  assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.3"));
+  assert.ok(html.includes("Disponible — v2.3"));
+  assert.ok(html.includes("wrbycker OS v2.3"));
   assert.ok(html.includes("Diseña, previsualiza y exporta temas de teclado desde el navegador"));
   assert.ok(html.includes("65 presets"));
   assert.ok(html.includes("50 + 15 Premium"));
@@ -53,7 +53,7 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.match(css, /\.sign-card\s*\{[^}]*background:\s*#090909/);
   assert.match(css, /\.sign-card img\s*\{[^}]*position:\s*absolute/);
   assert.match(css, /\.wb-row img\s*\{[^}]*mix-blend-mode:\s*lighten/);
-  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v11/);
+  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v12/);
   assert.doesNotMatch(html,/craveu/i);
   assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
   const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");

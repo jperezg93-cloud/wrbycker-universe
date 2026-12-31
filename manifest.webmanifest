@@ -1,7 +1,7 @@
 {
   "name": "wrbycker Universe",
   "short_name": "Universe",
-  "description": "La experiencia creativa de wrbycker para explorar wrbycker OS v2.2, PixelBoard Studio, personajes e historias.",
+  "description": "La experiencia creativa de wrbycker para explorar wrbycker OS v2.3, PixelBoard Studio, personajes e historias.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
