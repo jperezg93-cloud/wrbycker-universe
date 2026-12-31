@@ -30,7 +30,7 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   }
   assert.equal(html.includes("panel-herramientas"), false);
   assert.equal(html.includes('data-open="herramientas"'), false);
-  for (const title of ["Yori Takagi","Sarah","Sienna","Focus Rescue","Canon multiplataforma","Historias interactivas"])
+  for (const title of ["Sarah","Focus Rescue","Canon multiplataforma","Historias interactivas"])
     assert.ok(html.includes("<summary>"+title+"</summary>"));
   assert.ok(html.includes("Wrbycker---PixelBoard-Theme-Creador/"));
   assert.ok(html.includes("Grupo-de-trabajo-Wrbycker/app/"));
@@ -38,8 +38,11 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.ok(html.includes("Disponible — v2.3"));
   assert.ok(html.includes("wrbycker OS v2.3"));
   assert.ok(html.includes("Diseña, previsualiza y exporta temas de teclado desde el navegador"));
-  assert.ok(html.includes("65 presets"));
-  assert.ok(html.includes("50 + 15 Premium"));
+  assert.ok(html.includes("85 temas"));
+  assert.ok(html.includes("50 estándar, 15 Premium y 20 Exclusivos"));
+  assert.doesNotMatch(html + script + readme, /65 presets|Yori|Sienna|notificaciones multimedia/i);
+  assert.ok(html.includes("Control multimedia local con AudioManager, sin leer notificaciones"));
+  assert.ok(script.includes("Control multimedia local con AudioManager, sin leer notificaciones"));
   assert.ok(html.includes("assets/cover-universe.png"));
   assert.ok(html.includes("assets/cover-os-v2.2.png"));
   assert.ok(html.includes("assets/cover-pixelboard-studio.png"));
@@ -53,7 +56,7 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.match(css, /\.sign-card\s*\{[^}]*background:\s*#090909/);
   assert.match(css, /\.sign-card img\s*\{[^}]*position:\s*absolute/);
   assert.match(css, /\.wb-row img\s*\{[^}]*mix-blend-mode:\s*lighten/);
-  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v12/);
+  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v13/);
   assert.doesNotMatch(html,/craveu/i);
   assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
   const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");
