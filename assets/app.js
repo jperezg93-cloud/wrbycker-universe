@@ -36,7 +36,7 @@
       title: "Arquitectura modular y limpia",
       desc: "Construido con MVVM, DataStore y corrutinas sin WebView ni funciones de relleno.",
       points: [
-        "Notificaciones multimedia en vivo y At a Glance sin clave de API.",
+        "Control multimedia local con AudioManager, sin leer notificaciones, y At a Glance sin clave de API.",
         "Soporte completo de widgets del sistema y fondo de pantalla nativo.",
         "Optimizado para pantallas pOLED con negro real."
       ]
@@ -48,7 +48,7 @@
       desc: "Gestos calibrados, cajón rápido y buscador inferior con ajuste al teclado.",
       points: [
         "Navegación adaptada al botón Atrás.",
-        "Integración directa con reproductor multimedia activo.",
+        "Reproducir, pausar, siguiente y anterior desde el escritorio, sin permisos extra.",
         "Iconos adaptativos con margen seguro para máscaras circulares."
       ]
     },
