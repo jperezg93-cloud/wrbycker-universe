@@ -38,8 +38,10 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.ok(html.includes("Disponible — v2.3"));
   assert.ok(html.includes("wrbycker OS v2.3"));
   assert.ok(html.includes("Diseña, previsualiza y exporta temas de teclado desde el navegador"));
-  assert.ok(html.includes("85 temas"));
-  assert.ok(html.includes("50 estándar, 15 Premium y 20 Exclusivos"));
+  assert.ok(html.includes("100 temas"));
+  assert.match(html, /25 Exclusivos<\/strong> con dibujo propio y <strong>10 Mecánicos/);
+  assert.ok(html.includes("50 estándar y 15 Premium"));
+  assert.doesNotMatch(html + readme, /85 temas|20 Exclusivos/);
   assert.doesNotMatch(html + script + readme, /65 presets|Yori|Sienna|notificaciones multimedia/i);
   assert.ok(html.includes("Control multimedia local con AudioManager, sin leer notificaciones"));
   assert.ok(script.includes("Control multimedia local con AudioManager, sin leer notificaciones"));
@@ -56,7 +58,7 @@ test("Puerta accesible, navegación completa y separación de datos", () => {
   assert.match(css, /\.sign-card\s*\{[^}]*background:\s*#090909/);
   assert.match(css, /\.sign-card img\s*\{[^}]*position:\s*absolute/);
   assert.match(css, /\.wb-row img\s*\{[^}]*mix-blend-mode:\s*lighten/);
-  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v13/);
+  assert.match(fs.readFileSync("sw.js", "utf8"), /wrbycker-universe-v14/);
   assert.doesNotMatch(html,/craveu/i);
   assert.doesNotMatch(html + script + readme, /SeaArt|folk\.com|panel-herramientas|Rboard|Nothing Glass|En desarrollo|Aura Home|Nothing G85/i);
   const visible = (html + readme + JSON.stringify(manifest)).replace(/https?:\/\/[^\s"'<>]+/g, "");
